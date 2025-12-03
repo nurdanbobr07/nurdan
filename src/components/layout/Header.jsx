@@ -1,13 +1,14 @@
 // src/components/layout/Header.jsx
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaHeart, FaShoppingCart, FaSearch, FaBars } from 'react-icons/fa';
+import { FaHeart, FaShoppingCart, FaSearch, FaBars, FaTimes } from 'react-icons/fa';
 import { useCart } from '../../context/CartContext';
 import "./Header.css";
 
 export default function Header() {
   const { totalItems, likes = [] } = useCart() || { totalItems: 0, likes: [] };
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -15,35 +16,34 @@ export default function Header() {
     if (query) {
       navigate(`/catalog?q=${encodeURIComponent(query)}`);
     }
+    if (mobileMenuOpen) setMobileMenuOpen(false);
   };
 
   const handleLikeClick = () => {
     navigate('/wishlist');
+    if (mobileMenuOpen) setMobileMenuOpen(false);
   };
 
-  // Like tugmasini bosishda — sevimlilarga qo'shish emas, Wishlist sahifasiga o'tish
-  // (Sizning so'rovingizga ko'ra)
+  const closeMenu = () => setMobileMenuOpen(false);
+  const toggleMenu = () => setMobileMenuOpen(prev => !prev);
 
   return (
     <header className="header">
       <div className="header-container">
-        {/* Logo */}
-        <Link to="/" className="logo">Dily</Link>
+        <Link to="/" className="logo" onClick={closeMenu}>Dily</Link>
 
-        {/* Navigation */}
-        <nav className="nav-menu">
+        {/* Mobil menyu — header ichida */}
+        <nav className={`nav-menu ${mobileMenuOpen ? 'nav-menu--active' : ''}`}>
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/catalog">Catalog</Link></li>
-            <li><Link to="/delivery">Delivery</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/" onClick={closeMenu}>Home</Link></li>
+            <li><Link to="/about" onClick={closeMenu}>About</Link></li>
+            <li><Link to="/catalog" onClick={closeMenu}>Catalog</Link></li>
+            <li><Link to="/delivery" onClick={closeMenu}>Delivery</Link></li>
+            <li><Link to="/contact" onClick={closeMenu}>Contact</Link></li>
           </ul>
         </nav>
 
-        {/* Search & Icons */}
         <div className="header-right">
-          {/* Search */}
           <form onSubmit={handleSearch} className="search-form">
             <input
               type="text"
@@ -56,21 +56,22 @@ export default function Header() {
             </button>
           </form>
 
-          {/* Like */}
           <button onClick={handleLikeClick} className="icon-btn like-btn">
             <FaHeart />
             {likes.length > 0 && <span className="badge">{likes.length}</span>}
           </button>
 
-          {/* Cart */}
-          <Link to="/cart" className="icon-btn cart-btn">
+          <Link to="/cart" className="icon-btn cart-btn" onClick={closeMenu}>
             <FaShoppingCart />
             {totalItems > 0 && <span className="badge">{totalItems}</span>}
           </Link>
 
-          {/* Mobile Menu */}
-          <button className="mobile-menu-btn">
-            <FaBars />
+          <button
+            className="mobile-menu-btn"
+            onClick={toggleMenu}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>
       </div>

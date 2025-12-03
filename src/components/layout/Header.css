@@ -1,115 +1,174 @@
-/* src/components/layout/Header.css */
+/* ...existing code... */
 
+/* Header vars */
+:root{
+  --header-height: 64px;
+  --header-bg: #fff;
+  --accent: #10b981;
+  --muted: #d1d5db;
+}
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 16px;
+    position: relative; /* ← muhim: absolute elementlarga nisbatan nuqta */
+  }
+
+  /* Desktop menyuni yashirish */
+  .nav-menu {
+    position: absolute;
+    top: 100%; /* header ostidan boshlanadi */
+    left: 0;
+    right: 0;
+    background: var(--header-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 2001; /* header (2000) dan yuqori */
+    display: none;
+    flex-direction: column;
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0 0 8px 8px;
+    margin-top: 4px;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 20px;
+    margin: 0;
+  }
+
+  .nav-menu a {
+    font-size: 1.05rem;
+    padding: 8px 0;
+    display: block;
+  }
+
+  .nav-menu--active {
+    display: flex;
+  }
+
+  /* Mobil menyu tugmasi */
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Qidiruv kichraydi */
+  .search-form {
+    max-width: 140px;
+  }
+
+  .header-right {
+    gap: 12px;
+  }
+
+  /* Overlay ERTAGI — kerak emas */
+  .mobile-overlay {
+    display: none !important;
+  }
+}
+/* ===== HEADER ===== */
 .header {
-  background: white;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  background: var(--header-bg);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
   padding: 0;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 2000; /* header above everything */
   border-bottom: 1px solid #e5e7eb;
+  height: var(--header-height);
 }
 
-.header-container {
+.header-container{
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  height: 100%;
+  gap: 12px;
 }
 
-.logo {
+/* Logo */
+.logo{
   font-size: 1.6rem;
   font-weight: 800;
-  color: #10b981; /* Yashil temaga mos */
+  color: var(--accent);
   text-decoration: none;
   letter-spacing: -0.5px;
 }
 
-/* Navigation */
-.nav-menu ul {
+/* ===== NAVIGATION (desktop) ===== */
+.nav-menu ul{
   display: flex;
   list-style: none;
   gap: 24px;
   margin: 0;
   padding: 0;
+  align-items: center;
 }
 
-.nav-menu a {
+.nav-menu a{
   text-decoration: none;
   color: #1f2937;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: color 0.2s ease;
   position: relative;
+  transition: color .2s ease;
 }
 
-.nav-menu a:hover {
-  color: #10b981;
-}
+.nav-menu a:hover{ color: var(--accent); }
 
-.nav-menu a::after {
-  content: '';
+.nav-menu a::after{
+  content:'';
   position: absolute;
   bottom: -8px;
   left: 50%;
   width: 0;
   height: 2px;
-  background: #10b981;
-  transition: all 0.3s ease;
+  background: var(--accent);
   transform: translateX(-50%);
+  transition: width .28s ease;
 }
+.nav-menu a:hover::after{ width: 100%; }
 
-.nav-menu a:hover::after {
-  width: 100%;
-}
-
-/* Header Right */
-.header-right {
+/* ===== HEADER RIGHT (search/icons) ===== */
+.header-right{
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-/* Search Form */
-.search-form {
+/* Search form */
+.search-form{
   display: flex;
   align-items: center;
   max-width: 280px;
 }
-
-.search-input {
+.search-input{
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--muted);
   border-radius: 8px 0 0 8px;
-  font-size: 0.9rem;
+  font-size: .9rem;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
-
-.search-input:focus {
-  border-color: #10b981;
-}
-
-.search-btn {
-  background: #10b981;
+.search-input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.08); }
+.search-btn{
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: 0 8px 8px 0;
   padding: 8px 12px;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
-
-.search-btn:hover {
-  background: #059669;
-}
+.search-btn:hover{ background:#059669; }
 
 /* Icons */
-.icon-btn {
+.icon-btn{
   position: relative;
   background: transparent;
   border: none;
@@ -118,22 +177,18 @@
   cursor: pointer;
   padding: 8px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: background .18s ease, color .18s ease;
 }
+.icon-btn:hover{ background:#f0fdf4; color:var(--accent); }
 
-.icon-btn:hover {
-  background: #f0fdf4;
-  color: #10b981;
-}
-
-.badge {
+.badge{
   position: absolute;
   top: -4px;
   right: -4px;
   background: #ef4444;
-  color: white;
-  font-size: 0.7rem;
-  font-weight: bold;
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -142,57 +197,110 @@
   justify-content: center;
 }
 
-/* Mobile Menu */
-.mobile-menu-btn {
+/* ===== MOBILE MENU BUTTON ===== */
+/* Default hidden on large screens */
+.mobile-menu-btn{
   display: none;
+  background: transparent;
+  border: none;
+  color: #374151;
+  font-size: 1.4rem;
+  padding: 4px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2100; /* ensure button sits above nav/overlay */
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .nav-menu ul {
-    gap: 16px;
-  }
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px){
+  .nav-menu ul{ gap: 16px; }
 }
 
-@media (max-width: 768px) {
-  .header-container {
-    padding: 0 16px;
+@media (max-width: 768px){
+  .header-container{ padding: 0 16px; }
+
+  /* hide desktop nav links in header */
+  .nav-menu{
+    /* prepare slide/drop panel but keep it out of view by default */
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: calc(100vh - var(--header-height));
+    background: var(--header-bg);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+    z-index: 1990; /* below header (2000) and below mobile button (2100) */
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-100%);
+    transition: transform 260ms ease;
+    padding: 20px;
+    overflow-y: auto;
   }
 
-  .nav-menu {
-    display: none;
+  .nav-menu ul{
+    flex-direction: column;
+    gap: 18px;
+    padding: 0 8px;
+    margin: 0;
+    width: 100%;
   }
 
-  .search-form {
-    max-width: 160px;
-  }
-
-  .mobile-menu-btn {
+  .nav-menu a{
+    font-size: 1.05rem;
+    padding: 8px 12px;
     display: block;
-    background: transparent;
-    border: none;
-    color: #374151;
-    font-size: 1.4rem;
-    padding: 4px;
   }
+
+  /* active state (toggle by adding .nav-menu--active) */
+  .nav-menu.nav-menu--active{
+    transform: translateY(0);
+  }
+
+  /* overlay to dim page content, starts below header */
+  .mobile-overlay{
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1800; /* below nav-menu and below header/button */
+    opacity: 0;
+    transition: opacity 260ms ease;
+    pointer-events: none;
+  }
+  .mobile-overlay.show{ opacity: 1; pointer-events: auto; }
+
+  /* show mobile button */
+  .mobile-menu-btn{ display: flex; align-items: center; justify-content: center; }
+
+  /* reduce search area on mobile */
+  .search-form{ max-width: 140px; }
+  .header-right{ gap: 12px; }
 }
 
-@media (max-width: 480px) {
-  .header-right {
-    gap: 12px;
-  }
-
-  .search-form {
-    max-width: 120px;
-  }
-
-  .search-input {
-    font-size: 0.8rem;
-    padding: 6px 8px;
-  }
-
-  .search-btn {
-    padding: 6px 8px;
-    font-size: 0.8rem;
-  }
+/* extra small screens tweaks */
+@media (max-width: 480px){
+  .search-form{ max-width: 110px; }
+  .search-input{ font-size: .8rem; padding: 6px 8px; }
+  .search-btn{ padding: 6px 8px; font-size: .8rem; }
 }
+
+/* ===== SAFETY / DEBUG HELPERS (keeps button clickable) ===== */
+@media (max-width: 768px){
+  /* keep header on top */
+  .header{ z-index: 2000; }
+
+  /* ensure mobile button above everything else so it doesn't get covered */
+  .mobile-menu-btn{ z-index: 2100; position: relative; }
+
+  /* ensure nav panel doesn't overlap the header (starts below it) */
+  .nav-menu{ top: var(--header-height); }
+
+  /* make overlay start below header */
+  .mobile-overlay{ top: var(--header-height); }
+}
+
+/* ...existing code... */

@@ -1,4 +1,4 @@
-/* src/styles/Wishlist.css */
+/* ...existing code... */
 
 .wishlist-page {
   padding: 60px 20px;
@@ -148,19 +148,41 @@
   background: #2563eb;
 }
 
-/* RESPONSIVE */
+/* ===== TABLET (768px) ===== */
 @media (max-width: 768px) {
+  .wishlist-page {
+    padding: 40px 16px;
+  }
+
   .wishlist-section {
     padding: 0 16px;
   }
 
+  .wishlist-section h1 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
   .wishlist-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
   }
 
   .wishlist-item img {
     height: 160px;
+  }
+
+  .item-info {
+    padding: 12px;
+  }
+
+  .item-info h3 {
+    font-size: 1rem;
+  }
+
+  .price {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
   }
 
   .actions {
@@ -172,12 +194,40 @@
   .btn-view {
     padding: 6px 8px;
     font-size: 0.85rem;
+    min-width: 70px;
+  }
+
+  .empty-state h2 {
+    font-size: 1.6rem;
+  }
+
+  .empty-state p {
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    padding: 10px 24px;
+    font-size: 0.95rem;
   }
 }
 
+/* ===== MOBILE (480px) ===== */
 @media (max-width: 480px) {
+  .wishlist-page {
+    padding: 30px 12px;
+  }
+
+  .wishlist-empty-section {
+    padding: 40px 12px;
+  }
+
   .wishlist-section {
     padding: 0 12px;
+  }
+
+  .wishlist-section h1 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
   }
 
   .wishlist-grid {
@@ -185,15 +235,80 @@
     gap: 12px;
   }
 
+  .wishlist-item {
+    border-radius: 12px;
+  }
+
   .wishlist-item img {
     height: 140px;
   }
 
+  .item-info {
+    padding: 10px;
+  }
+
   .item-info h3 {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
   }
 
   .price {
-    font-size: 1.1rem;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .actions {
+    gap: 3px;
+    flex-direction: column;
+  }
+
+  .btn-add,
+  .btn-remove,
+  .btn-view {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .empty-state h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  .empty-state p {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== EXTRA SMALL (320px) ===== */
+@media (max-width: 320px) {
+  .wishlist-page {
+    padding: 20px 8px;
+  }
+
+  .wishlist-section h1 {
+    font-size: 1.2rem;
+  }
+
+  .item-info h3 {
+    font-size: 0.9rem;
+  }
+
+  .price {
+    font-size: 0.95rem;
+  }
+
+  .btn-add,
+  .btn-remove,
+  .btn-view {
+    padding: 5px 6px;
+    font-size: 0.75rem;
   }
 }
